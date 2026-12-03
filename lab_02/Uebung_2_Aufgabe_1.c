@@ -20,8 +20,7 @@ int main(void)
 
 	uint16_t result = saturating_add(a, b);
 
-	assert(a + b <= UINT16_MAX && result == a + b);
-	assert(a + b > UINT16_MAX && result == UINT16_MAX);
+	assert((a + b <= UINT16_MAX && result == a + b) || (a + b > UINT16_MAX && result == UINT16_MAX));
 
 	return 0;
 }
