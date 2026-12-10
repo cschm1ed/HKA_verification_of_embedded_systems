@@ -16,7 +16,7 @@ int* func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
 	int printfOutput = 1;
 
 	// Array Werte zuweisen
-	int* array = malloc(3 *sizeof(int));
+	uint16_t* array = malloc(3 *sizeof(uint16_t));
 	int array_size = 3;
 
 	array[0] = a;
@@ -80,6 +80,15 @@ int* func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
 	return array;
 }
 
+int* func_sortThreeNumbersVariant(uint16_t a, uint16_t b, uint16_t c)
+{
+	// Array Werte zuweisen
+	int* array = malloc(3 *sizeof(int));
+	int array_size = 3;
+	
+	return array;
+}
+
 int main(void)
 {
 	uint16_t a;
@@ -92,52 +101,58 @@ int main(void)
 
 	uint16_t *result = func_sortThreeNumbers(a, b, c);
 
+	if (result)
+	{
+		// Alle drei Zahlen sind unterschiedlich
+		if (a > b && b > c)
+		    assert(result[0] == a && result[1] == b && result[2] == c);
 
-    // Alle drei Zahlen sind unterschiedlich
-if (a > b && b > c)
-    assert(result[0] == a && result[1] == b && result[2] == c);
+		if (a > c && c > b)
+		    assert(result[0] == a && result[1] == c && result[2] == b);
 
-if (a > c && c > b)
-    assert(result[0] == a && result[1] == c && result[2] == b);
+		if (b > a && a > c)
+		    assert(result[0] == b && result[1] == a && result[2] == c);
 
-if (b > a && a > c)
-    assert(result[0] == b && result[1] == a && result[2] == c);
+		if (b > c && c > a)
+		    assert(result[0] == b && result[1] == c && result[2] == a);
 
-if (b > c && c > a)
-    assert(result[0] == b && result[1] == c && result[2] == a);
+		if (c > a && a > b)
+		    assert(result[0] == c && result[1] == a && result[2] == b);
 
-if (c > a && a > b)
-    assert(result[0] == c && result[1] == a && result[2] == b);
-
-if (c > b && b > a)
-    assert(result[0] == c && result[1] == b && result[2] == a);
-
-
-// Zwei gleiche Zahlen sind größer als die dritte Zahl
-if (a == b && b > c)
-    assert(result[0] == a && result[1] == c && result[2] == 0);
-
-if (a == c && c > b)
-    assert(result[0] == a && result[1] == b && result[2] == 0);
-
-if (b == c && c > a)
-    assert(result[0] == b && result[1] == a && result[2] == 0);
+		if (c > b && b > a)
+		    assert(result[0] == c && result[1] == b && result[2] == a);
 
 
-// Zwei gleiche Zahlen sind kleiner als die dritte Zahl
-if (a > b && b == c)
-    assert(result[0] == a && result[1] == b && result[2] == 0);
+		// Zwei gleiche Zahlen sind größer als die dritte Zahl
+		if (a == b && b > c)
+		    assert(result[0] == a && result[1] == c && result[2] == 0);
 
-if (b > a && a == c)
-    assert(result[0] == b && result[1] == a && result[2] == 0);
+		if (a == c && c > b)
+		    assert(result[0] == a && result[1] == b && result[2] == 0);
 
-if (c > a && a == b)
-    assert(result[0] == c && result[1] == a && result[2] == 0);
+		if (b == c && c > a)
+		    assert(result[0] == b && result[1] == a && result[2] == 0);
 
 
-// Alle drei Zahlen sind gleich
-if (a == b && b == c)
-    assert(result[0] == a && result[1] == 0 && result[2] == 0);
+		// Zwei gleiche Zahlen sind kleiner als die dritte Zahl
+		if (a > b && b == c)
+		    assert(result[0] == a && result[1] == b && result[2] == 0);
 
-	return 0;
+		if (b > a && a == c)
+		    assert(result[0] == b && result[1] == a && result[2] == 0);
+
+		if (c > a && a == b)
+		    assert(result[0] == c && result[1] == a && result[2] == 0);
+
+
+		// Alle drei Zahlen sind gleich
+		if (a == b && b == c)
+		    assert(result[0] == a && result[1] == 0 && result[2] == 0);
+	}
+	
+
+
+	
+
+		return 0;
 }
