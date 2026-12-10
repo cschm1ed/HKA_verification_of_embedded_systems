@@ -9,7 +9,7 @@ extern uint16_t nondet_uint16_t(void);
 // Zahlen gleich, wird die Dublette durch eine Null ersetzt und nur die verbleibenden
 // zwei Zahlen sortiert und als dritte Stelle Null ausgegeben.)
 // Aufgabe 3
-int* func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
+uint16_t* func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
 {
 	// Umgebung
 	int i, j, temp;
@@ -17,7 +17,7 @@ int* func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
 
 	// Array Werte zuweisen
 	uint16_t* array = malloc(3 *sizeof(uint16_t));
-	int array_size = 3;
+	const int array_size = 3;
 
 	array[0] = a;
 	array[1] = b;
@@ -60,8 +60,10 @@ int* func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
     	}
 	}
 
+	assert(unique_count <= 3);
+
 	// Verbleibende Stellen mit Null auffüllen
-	for (i = unique_count; i < array_size; ++i)
+	for (i = unique_count; i < array_size; i++)
 	{
 	    array[i] = 0;
 	}
@@ -77,15 +79,6 @@ int* func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
 		printf("\n\n");
 	}
 
-	return array;
-}
-
-int* func_sortThreeNumbersVariant(uint16_t a, uint16_t b, uint16_t c)
-{
-	// Array Werte zuweisen
-	int* array = malloc(3 *sizeof(int));
-	int array_size = 3;
-	
 	return array;
 }
 
@@ -149,10 +142,6 @@ int main(void)
 		if (a == b && b == c)
 		    assert(result[0] == a && result[1] == 0 && result[2] == 0);
 	}
-	
 
-
-	
-
-		return 0;
+	return 0;
 }
