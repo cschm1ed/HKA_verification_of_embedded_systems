@@ -1,7 +1,5 @@
 #include <stdint.h>
 #include <assert.h>
-#include <stdlib.h>
-#include <stdio.h>    // printf
 
 extern uint16_t nondet_uint16_t(void);
 
@@ -11,7 +9,7 @@ extern uint16_t nondet_uint16_t(void);
 // Zahlen gleich, wird die Dublette durch eine Null ersetzt und nur die verbleibenden
 // zwei Zahlen sortiert und als dritte Stelle Null ausgegeben.)
 // Aufgabe 3
-uint16_t * func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
+uint16_t* func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
 {
 	// Umgebung
 	int i, j, temp;
@@ -19,13 +17,22 @@ uint16_t * func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
 
 	// Array Werte zuweisen
 	uint16_t* array = malloc(3 *sizeof(uint16_t));
-	int array_size = 3;
+	const int array_size = 3;
 
 	array[0] = a;
 	array[1] = b;
 	array[2] = c;
 
-
+	// Augabe zur Kontrolle
+	if (printfOutput)
+	{
+		printf("Array Ausgabe vor Sortierung: ");
+		for (i = 0; i < (array_size); ++i)
+		{
+			printf("%i; ", array[i]);
+		}
+		printf("\n");
+	}
 
 	// Sortierung der Zahlen
 	for (i = 0; i < (array_size - 1); ++i)
@@ -53,12 +60,24 @@ uint16_t * func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
     	}
 	}
 
+	assert(unique_count <= 3);
+
 	// Verbleibende Stellen mit Null auffüllen
-	for (i = unique_count; i < array_size; ++i)
+	for (i = unique_count; i < array_size; i++)
 	{
 	    array[i] = 0;
 	}
 
+	// Augabe zur Kontrolle
+	if (printfOutput)
+	{
+		printf("Array Ausgabe nach Sortierung:");
+		for (i = 0; i < (array_size); ++i)
+		{
+			printf("%i; ", array[i]);
+		}
+		printf("\n\n");
+	}
 
 	return array;
 }
