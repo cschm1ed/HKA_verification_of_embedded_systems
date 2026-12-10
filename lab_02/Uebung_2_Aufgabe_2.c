@@ -4,6 +4,10 @@
 extern uint16_t nondet_uint16_t(void);
 
 // Methode zur Sortierung von drei Zahlen wobei doppelt vorkommende Zahlen durch 0 ersetzt werden
+// (Programmieren sie einen Code der 3 Zahlen als Parameter
+// bekommt und sie von Groß nach Klein sortiert wieder zurückgeben soll. Sind zwei
+// Zahlen gleich, wird die Dublette durch eine Null ersetzt und nur die verbleibenden
+// zwei Zahlen sortiert und als dritte Stelle Null ausgegeben.)
 // Aufgabe 3
 int* func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
 {
@@ -30,16 +34,11 @@ int* func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
 		printf("\n");
 	}
 
-	// Sortierung der Zahlen und Ersetzung von Dubletten 
+	// Sortierung der Zahlen
 	for (i = 0; i < (array_size - 1); ++i)
 	{
 		for (j = 0; j < array_size - 1 - i; ++j )
 		{
-			if (array[j] == array[j + 1] && array[i] != 0)
-            {
-				array[j] = 0;
-			}
-
 			if (array[j] < array[j + 1])
 			{
 				temp = array[j+1];
@@ -47,6 +46,24 @@ int* func_sortThreeNumbers(uint16_t a, uint16_t b, uint16_t c)
 				array[j] = temp;
 			}
 		}
+	}
+
+	// Ersetzen der Dubletten
+	int unique_count = 1;
+
+	for (i = 1; i < array_size; ++i)
+	{
+    	if (array[i] != array[unique_count - 1])
+    	{
+    	    array[unique_count] = array[i];
+    	    ++unique_count;
+    	}
+	}
+
+	// Verbleibende Stellen mit Null auffüllen
+	for (i = unique_count; i < array_size; ++i)
+	{
+	    array[i] = 0;
 	}
 
 	// Augabe zur Kontrolle
