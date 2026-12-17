@@ -33,29 +33,95 @@ int Zustaende(int input)
 	return zustand;
 }
 
+void set_to_1() {
+	int zustandSimulation = Zustaende(2);
+
+	if (zustandSimulation == 0) {
+		zustandSimulation = Zustaende(2);
+	} else if (zustandSimulation == 1) {
+	} else {
+		zustandSimulation = Zustaende(21);
+		zustandSimulation = Zustaende(2);
+	}
+
+	//TEST_ASSERT_EQUAL_INT(1, zustandSimulation);
+	return ;
+}
+
+void set_to_2() {
+	int zustandSimulation = Zustaende(2);
+
+	if (zustandSimulation == 0) {
+		zustandSimulation = Zustaende(2);
+		zustandSimulation = Zustaende(42);
+	} 
+	else if (zustandSimulation == 1) 
+	{
+		zustandSimulation = Zustaende(42);
+	} 
+	else 
+	{
+		;
+	}
+
+	//TEST_ASSERT_EQUAL_INT(2, zustandSimulation);
+	return ;
+}
+
 int main() {
 	int16_t zaehler_oben;
 	int16_t zaehler_unten;
+	int16_t test_zustand;
+	int16_t test_zustand_2;
+	int16_t test_zustand_3;
 	int ret;
 	int previous;
 
+	test_zustand = nondet_int16_t();
+	test_zustand_2 = nondet_int16_t();
+	test_zustand_3 = nondet_int16_t();
+
 	zaehler_oben = nondet_int16_t();
-	int16_t zaehler_unten;
+	zaehler_unten = nondet_int16_t();
 	previous = zaehler_unten;
 
-	while (zaehler_unten < zaehler_oben) {
+	//while (zaehler_unten < zaehler_oben) {
+//
+	//	ret = Zustaende(zaehler_unten);
+//
+	//	if (zaehler_unten == 2)
+	//		assert(ret == 1);
+	//	else if (previous == 1)
+	//		assert(ret == 2);
+	//	else if (zaehler_unten > 20 && previous == 2)
+	//		assert(ret == 0);
+	//	previous = ret;
+	//	zaehler_unten += 1;
+	//}
 
-		ret = Zustaende(zaehler_unten);
-
-		if (zaehler_unten == 2)
-			assert(ret == 1);
-		else if (previous == 1)
-			assert(ret == 2);
-		else if (zaehler_unten > 20 && previous == 2)
-			assert(ret == 0);
-		previous = ret;
-		zaehler_unten += 1;
+	if (test_zustand == 2)
+	{
+		assert(Zustaende(test_zustand) == 1);
 	}
-	assert(Zustaende(k));
+	else
+	{
+		assert(Zustaende(test_zustand) == 0);
+	}
+	
+	set_to_1();
+
+	assert(Zustaende(test_zustand) == 2);
+
+	set_to_2();
+
+	if (test_zustand > 20)
+	{
+		assert(Zustaende(test_zustand) == 0);
+	}
+	else
+	{
+		assert(Zustaende(test_zustand) == 2);
+	}
+
 	return (0);
 }
