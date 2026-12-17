@@ -34,6 +34,28 @@ int Zustaende(int input)
 }
 
 int main() {
+	int16_t zaehler_oben;
+	int16_t zaehler_unten;
+	int ret;
+	int previous;
+
+	zaehler_oben = nondet_int16_t();
+	int16_t zaehler_unten;
+	previous = zaehler_unten;
+
+	while (zaehler_unten < zaehler_oben) {
+
+		ret = Zustaende(zaehler_unten);
+
+		if (zaehler_unten == 2)
+			assert(ret == 1);
+		else if (previous == 1)
+			assert(ret == 2);
+		else if (zaehler_unten > 20 && previous == 2)
+			assert(ret == 0);
+		previous = ret;
+		zaehler_unten += 1;
+	}
 	assert(Zustaende(k));
 	return (0);
 }
