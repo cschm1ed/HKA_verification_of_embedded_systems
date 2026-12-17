@@ -1,11 +1,13 @@
 
 #include <stdio.h>
 #include <assert.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 int test_func(bound){
-	int i = 0;
+	uint i = 0;
 
-	while (i < bound)
+	while (1)
 		i++;
 
 	return i;
@@ -13,7 +15,8 @@ int test_func(bound){
 
 
 int main() {
-
-	assert(test_func(100) == 100);
+	uint16_t k;
+	k = nondet_uint16_t();
+	assert(test_func(k) == 100);
 	return (0);
 }
